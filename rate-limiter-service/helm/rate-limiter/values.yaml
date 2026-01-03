@@ -1,0 +1,45 @@
+replicaCount: 3
+
+image:
+  repository: rate-limiter-service
+  pullPolicy: IfNotPresent
+  tag: "latest"
+
+service:
+  type: ClusterIP
+  port: 8080
+
+ingress:
+  enabled: false
+  className: "nginx"
+  annotations: {}
+  hosts:
+    - host: rate-limiter.example.com
+      paths:
+        - path: /
+          pathType: Prefix
+
+resources:
+  requests:
+    memory: "512Mi"
+    cpu: "500m"
+  limits:
+    memory: "1Gi"
+    cpu: "1000m"
+
+autoscaling:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 80
+
+config:
+  defaultAlgorithm: TOKEN_BUCKET
+  cacheTtlSeconds: 300
+  metricsEnabled: true
+
+database:
+  url: ""
+  username: ""
+  password: ""
+

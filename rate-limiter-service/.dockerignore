@@ -1,0 +1,15 @@
+.gradle
+build
+.git
+.gitignore
+README.md
+.idea
+.vscode
+*.iml
+*.log
+.env
+docker-compose.yml
+k8s/
+helm/
+.github/
+

@@ -1,0 +1,11 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ratelimiter_dev
+  jpa:
+    show-sql: true
+
+logging:
+  level:
+    com.ratelimiter: DEBUG
+    org.springframework.web: DEBUG
+

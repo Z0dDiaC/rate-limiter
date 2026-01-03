@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: rate-limiter-config
+  labels:
+    app: rate-limiter-service
+data:
+  application.yml: |
+    ratelimiter:
+      default-algorithm: TOKEN_BUCKET
+      cache:
+        config-ttl-seconds: 300
+      metrics:
+        enabled: true
+
